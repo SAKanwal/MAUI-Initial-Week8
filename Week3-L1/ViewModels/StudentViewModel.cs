@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using System.Xml.Linq;
 using Week3_L1.Models;
 using Week3_L1.Services;
 namespace Week3_L1.ViewModels
@@ -155,7 +156,7 @@ namespace Week3_L1.ViewModels
             if (string.IsNullOrWhiteSpace(name))
                 return;
 
-             await _studentService.CreateStudentAsync(name);
+            await _studentService.CreateStudentAsync(name);
 
         }
 
@@ -170,6 +171,9 @@ namespace Week3_L1.ViewModels
            
             string? updatedName = await _dialogService.ShowPromptAsync(
                 "Edit Student", "Update student name");
+            if (string.IsNullOrWhiteSpace(updatedName))
+                return;
+
 
             _ = await _studentService.UpdateStudentAsync(student.StudentId, updatedName!);
 
